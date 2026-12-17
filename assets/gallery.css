@@ -140,8 +140,8 @@
 
 /* Pick the Home sequence without mixing up print positions and index numbers. */
 .gallery.picking .gallery-bar { grid-template-columns: auto 1fr auto; gap: 1.5em; }
-.gallery-sheet section > button[aria-pressed] { grid-template-columns: 1fr; }
-.gallery-sheet [aria-pressed] .gallery-number { display: none; }
+.gallery.picking:not(.picking-cutouts) section > button { grid-template-columns: 1fr; }
+.gallery.picking:not(.picking-cutouts) .gallery-number { display: none; }
 .gallery-sheet [aria-pressed]:is(:hover, :focus-visible) .gallery-title,
 .gallery-sheet [aria-pressed="true"] .gallery-title { color: var(--accent); }
 .gallery-print[data-order] { outline: 2px solid var(--accent); }
@@ -156,6 +156,48 @@
   font-size: 1.2em;
   color: var(--ink);
   background: var(--accent);
+}
+
+/* Cutout numbers stay fixed, regardless of which favorites are checked. */
+.gallery-sheet [data-kind="cutouts"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 12px;
+}
+.gallery-sheet [data-kind="cutouts"]:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: min(1050px, 92svh);
+}
+.gallery-sheet [data-kind="cutouts"] .gallery-print {
+  --check: clamp(20px, 1.85vw, 30px);
+  aspect-ratio: 1.45;
+  background: #edeee9 url("art/paper.webp");
+  background-blend-mode: luminosity;
+}
+.gallery-print canvas {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 92%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(1px 3px 2px #18171442);
+}
+.gallery-sheet [data-kind="cutouts"] .gallery-print::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--check);
+  height: var(--check);
+  background: var(--cream);
+  box-shadow: inset 0 0 0 1px #17171766;
+}
+.gallery-sheet [data-kind="cutouts"] [aria-pressed="true"] .gallery-print {
+  outline: 3px solid var(--accent);
+}
+.gallery-sheet [data-kind="cutouts"] [aria-pressed="true"] .gallery-print::after {
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m4 12 5 5L20 6' fill='none' stroke='%23111213' stroke-width='3'/%3E%3C/svg%3E") center / 86% no-repeat;
+  box-shadow: none;
 }
 .picker-actions {
   display: flex;
@@ -189,6 +231,7 @@
 
 @media (max-width: 960px) {
   .gallery-sheet section { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery-sheet [data-kind="cutouts"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-sheet [data-kind="prints"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .gallery-sheet [data-kind="prints"] > button { grid-column: span 2; }
   .gallery-sheet [data-kind="prints"] > button:nth-last-child(-n+2) { grid-column: span 3; }
@@ -201,9 +244,10 @@
   .gallery-bar p { font-size: 12px; }
   .gallery-close { justify-content: center; width: 44px; }
   .gallery-count, .gallery-close span { display: none; }
-  .gallery-heading { gap: 8px; }
+  .gallery-heading { flex-wrap: wrap; gap: 0 1.6em; }
   .gallery-choose { font-size: 12px; }
-  .gallery-heading h3 { font-size: clamp(21px, 6.5vw, 32px); gap: .3em; }
+  .gallery-heading h3 { flex-basis: 100%; font-size: clamp(21px, 6.5vw, 32px); gap: .3em; }
+  .gallery:not(.picking) .gallery-heading { margin-bottom: -10px; }
   .gallery.picking .gallery-bar { grid-template-columns: 1fr auto; gap: 4px; padding-block: 6px 12px; }
   .gallery-bar .picker-hint { grid-column: 1 / -1; grid-row: 2; justify-self: start; text-align: left; }
   .picker-actions { display: grid; grid-template-columns: auto auto 1fr auto; gap: 5px 3vw; font-size: 13px; }
@@ -211,6 +255,15 @@
   .picker-count { margin-right: 0; text-align: center; }
   .picker-actions p span:last-child { grid-row: 2; grid-column: 1 / -1; text-align: center; }
   .picker-apply { padding-inline: .9em; }
+  .picking-cutouts .picker-actions { grid-template-columns: repeat(3, auto) 1fr; }
+  .picking-cutouts .picker-apply { justify-self: end; }
+  .picking-cutouts .picker-actions p {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 @media (max-height: 540px) {
   .gallery-bar { min-height: 48px; }

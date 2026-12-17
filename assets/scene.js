@@ -22,7 +22,7 @@
       195 608 171 588 163 554 114 520 107 511 47 474 29 451 0 433Z`
   };
   const figures = {
-    walkers: window.walkersCut, cliff: window.cliffCut, truck: window.truckCut,
+    walkers: window.walkersCut, cliff: window.cliffCut,
     hand: window.handCut, crow: bird, ridge: mountain
   };
   const rand = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -85,11 +85,11 @@
   defs.style.position = "absolute";
   document.body.append(defs);
 
-  function cutout(id, image) {
-    const { path, box: [x, y, w, h], scale = 1 } = figures[id];
-    const ctx = surface(w * 2, h * 2);
+  function cutout(id, image, figure = figures[id]) {
+    const { path, box: [x, y, w, h], scale = 1, resolution = 2 } = figure;
+    const ctx = surface(Math.round(w * resolution), h * resolution);
     const flip = id === "cliff";
-    ctx.scale(2, 2);
+    ctx.scale(resolution, resolution);
     if (flip) { ctx.translate(w, 0); ctx.scale(-1, 1); }
     ctx.translate(-x, -y);
     ctx.clip(new Path2D(path), "evenodd");
@@ -104,9 +104,24 @@
     mask.append(shape);
     defs.append(mask);
     ctx.canvas.style.clipPath = "url(#" + mask.id + ")";
-    const levels = { hand:[119,231], cliff:[18,173], truck:[48,208], walkers:[38,259], crow:[25,208], ridge:[15,68] };
-    const [low, high] = levels[id];
+    const levels = { hand:[119,231], cliff:[18,173], walkers:[38,259], crow:[25,208], ridge:[15,68] };
+    const [low, high] = figure.levels || levels[id];
     return screen(ctx, { low, high, dots: id === "hand" ? 22 : 33 });
+  }
+
+  // A common transparent frame keeps the support point fixed when swapping
+  // subjects, even on a rotated or resized piece. Only the silhouette is active.
+  function prepareSubject(subject, image) {
+    const { box:[x,y,w,h], foot:[fx,fy], bird:[bx,by] } = subject;
+    const width = Math.max((fx-x)/.68, (x+w-fx)/.32, (fy-y)/.55, h/.56);
+    const height = width*.58;
+    const left = fx-width*.68, top = fy-height*.96;
+    subject.rest = [(bx-left)/width,(by-top)/height];
+    subject.crop = [x-left, y-top, w, h].map(n => n*1100/width);
+    subject.canvas = cutout(subject.id, image, {
+      ...subject, scale:1200/image.naturalWidth, resolution:1100/width,
+      box:[left,top,width,height]
+    });
   }
 
   // Slide the sky behind a fixed circular opening. Keep an overscan on
@@ -208,6 +223,9 @@
   let letterpress;
   function layers(id, image) {
     const result = [];
+    for (const subject of window.subjects) {
+      if (subject.source === id) prepareSubject(subject, image);
+    }
     if (id === "fragment") {
       const ctx = surface(715,154);
       ctx.drawImage(image, 164, 173, 715, 154, 0, 0, 715, 154);

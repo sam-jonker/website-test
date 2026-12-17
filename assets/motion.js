@@ -173,7 +173,7 @@
     let pointerX = 0, pointerY = 0, x = 0, y = 0;
     let clock = 0, last = 0, pose = 0, frame = 0;
     // Parallax belongs to the scenery. Fractional shifts resample the fine
-    // halftone on the truck and walkers, making the foreground shimmer.
+    // halftone on the cutouts and walkers, making the foreground shimmer.
     const depth = { moon:-16, graph:-10, fair:-6, city:-6, statue:-6 };
     const layers = Object.keys(depth).map(id => [pieces.get(id),depth[id]]);
 

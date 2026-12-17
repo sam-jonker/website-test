@@ -9,17 +9,45 @@
   const defaultLeft = ["overlook", "ski-trail", "living-room"];
   const storageKey = "sam-jonker.left-prints";
 
-  function readSelection() {
+  function readSelection(key, allowed, defaults) {
     try {
-      const stored = JSON.parse(localStorage.getItem(storageKey));
+      const stored = JSON.parse(localStorage.getItem(key));
       if (Array.isArray(stored)) {
-        const selection = stored.filter(id => filmIds.includes(id));
+        const selection = stored.filter(id => allowed.includes(id));
         if (selection.length) return selection;
       }
     } catch { /* The site also works with browser storage disabled. */ }
-    return defaultLeft;
+    return defaults;
   }
-  let leftPrints = readSelection();
+  let leftPrints = readSelection(storageKey, filmIds, defaultLeft);
+  const subjects = new Map(window.subjects.map(subject => [subject.id, subject]));
+  const options = [...subjects.keys()];
+  const favoriteKey = "sam-jonker.favorite-cutouts";
+  let favorites = readSelection(favoriteKey, options, options);
+
+  function randomSubject(current) {
+    const choices = favorites.filter(id => id !== current);
+    return choices.length ? choices[Math.floor(Math.random()*choices.length)] : favorites[0];
+  }
+
+  function setFavorites(ids) {
+    const selected = [...new Set(ids.filter(id => subjects.has(id)))];
+    if (!selected.length) return;
+    favorites = selected;
+    try {
+      if (favorites.join() === options.join()) localStorage.removeItem(favoriteKey);
+      else localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+    } catch {
+      notify("These cutouts are selected for this visit. Browser storage is unavailable.");
+    }
+    for (const d of desks.values()) {
+      d.subject = favorites[0];
+      for (const step of d.undo) {
+        if (!favorites.includes(step.subject)) step.subject = d.subject;
+      }
+    }
+    render(false);
+  }
   function featured(edition, index) {
     const lower = leftPrints[index % leftPrints.length];
     const upper = upperPrints[edition];
@@ -40,15 +68,15 @@
       items.push({ id, slot, x: x + dx*Math.cos(a) - dy*Math.sin(a), y: (y + dy*Math.cos(a) + dx*Math.sin(a))*ratio, w, r });
     }
 
-    // The rear wheel lands on the 'r', the front wheel on a fingertip.
+    // The cutout balances on the fingertip or on the last letters of the name.
     const short = Math.min(1, h / 50);
     const width = portrait ? Math.min(83,h*.55) : 44 * short;
     const left = portrait ? 6.5 : 5.7;
     const baseline = portrait ? Math.max(h*.267, width*.32 + h*.115) : h*.413;
     const ledge = portrait ? h*.824 : h*.825;
     const titleEnd = left + width*.952;
-    const carWidth = portrait ? Math.min(42,h*.28) : 26.2 * short;
-    const palm = portrait ? 54 : titleEnd + carWidth * .595;
+    const subjectWidth = portrait ? Math.min(42,h*.28) : 26.2 * short;
+    const palm = portrait ? 40 : titleEnd + subjectWidth * .595;
     const contact = portrait ? h*.567 : baseline;
     const reach = portrait ? Math.min(49,h*.367) : clamp(h*.565,29,36);
     const angle = portrait ? -4 : -2;
@@ -88,7 +116,7 @@
       pin("strip", rail, ledge, stripWidth, 0, 0, angle);
       pin("hand", palm, contact, reach*.34, .875, .006, -43);
       procession();
-      pin("truck", palm, contact, carWidth, .879,.989);
+      pin("subject", palm, contact, subjectWidth, .68,.96);
     } else if (edition === 2) {
       pin("moon", 74, contact - 1, portrait ? 55 : 39);
       displayPrints();
@@ -98,7 +126,7 @@
       procession();
       const hand = portrait ? 51 : titleEnd+9;
       pin("hand", hand, contact+7, reach*.34, .875, .006, -43);
-      pin("truck", left+width*.856, baseline, width*.277, .5, .98);
+      pin("subject", left+width*.884, baseline, width*.33, .68, .96);
     } else {
       pin("moon", portrait ? 42 : 62, contact - (portrait ? 11 : 2), portrait ? Math.min(72,h*.38) : clamp(h*.53,32,43)*short);
       displayPrints();
@@ -107,7 +135,7 @@
       pin("cliff", rail, ledge, portrait ? 63 : h*.548, .36, .56);
       procession();
       pin("hand", palm, contact, reach*.34, .875, .006, -43);
-      pin("truck", palm, contact, carWidth, .879,.989);
+      pin("subject", palm, contact, subjectWidth, .68,.96);
     }
     const ridgeY = Math.min(contact + reach*.705 + (edition === 2 ? 6 : 0), portrait ? ledge-8 : ledge+2);
     const mastWidth = portrait ? Math.min(52,h*.26) : clamp(h*.52,23,39);
@@ -126,33 +154,34 @@
     if (portrait && edition === 2) pin("ridge", 78, ridgeY, 76, .5, .26);
     else pin("ridge", portrait ? 83 : 85, ridgeY, portrait ? 68 : 44, .5, .26);
     // A passenger can be picked up independently, or move with its support.
-    const supports = { truck:edition === 2 ? "signature" : "hand", walkers:"strip", tabby:"signature" };
+    const supports = { subject:edition === 2 ? "signature" : "hand", walkers:"strip", tabby:"signature" };
     for (const item of items) item.on = supports[item.id];
-    items.push(perched(items,perch || routes[edition][0],edition));
+    const initialPerch = portrait && h < 150 && edition === 0 ? "signature" : routes[edition][0];
+    items.push(perched(items,perch || initialPerch));
     return items;
   }
 
   const routes = [
-    ["truck","pylon","signature"],
-    ["signature","pylon","truck"],
-    ["hand","pylon","truck"]
+    ["subject","pylon","signature"],
+    ["signature","pylon","subject"],
+    ["hand","pylon","subject"]
   ];
   // Rotate the measured support point and the foot around their own centres.
-  function perched(items,id,edition) {
+  function perched(items,id) {
     const support = items.find(p=>p.id===id);
     const canvas = pieces.get(id).firstChild;
     const spots = {
-      truck:[.879,.534], hand:[.875,.006],
+      subject:subjects.get(desk.subject).rest, hand:[.875,.006],
       pylon:window.pylon.rest,
       signature:portrait ? [.948,.61] : [.636,.125]
     };
     const [u,v] = spots[id];
     const a = support.r*Math.PI/180;
     const dx = (u-.5)*support.w, dy = (v-.5)*support.w*canvas.height/canvas.width;
-    const r = support.r + (id==="hand" ? 43 : id==="truck" ? 4 : 0);
+    const r = support.r + (id==="hand" ? 43 : 0);
     const b = r*Math.PI/180;
     const w = portrait ? (id==="hand" ? 18 : 13) :
-      Math.min(1,2/ratio)*(id==="hand" ? 10 : id==="truck" && edition===0 ? 8 : 6.65);
+      Math.min(1,2/ratio)*(id==="hand" ? 10 : 6.65);
     const fx = .09*w, fy = -.39*w*235/286;
     return { id:"crow", on:id, w, r,
       x:support.x+dx*Math.cos(a)-dy*Math.sin(a)+fx*Math.cos(b)-fy*Math.sin(b),
@@ -164,7 +193,7 @@
     const from = desk.items.find(p=>p.id==="crow");
     const route = routes[desk.edition];
     const i = route.indexOf(from.on);
-    const to = route.map((_,n)=>perched(desk.items,route[(i+n+1)%route.length],desk.edition))
+    const to = route.map((_,n)=>perched(desk.items,route[(i+n+1)%route.length]))
       .find(p=>p.on!==from.on && p.x>p.w*.42 && p.x<100-p.w*.42 && p.y>6 && p.y<93);
     return { from, to, ratio, z:desk.items.indexOf(from) };
   }
@@ -205,6 +234,14 @@
 
   function render(animate = true) {
     flight.clear();
+    const subject = subjects.get(desk.subject);
+    const holder = pieces.get("subject");
+    if (holder.firstChild !== subject.canvas) {
+      holder.firstChild.replaceWith(subject.canvas);
+      holder.setAttribute("aria-label", subject.caption);
+    }
+    const bird = desk.items.find(item => item.id === "crow");
+    if (bird.on === "subject") Object.assign(bird, perched(desk.items, "subject"));
     frame = -1;
     looking = drift = false;
     cat.update(3,false);
@@ -252,9 +289,11 @@
     window.film.hide();
     if (!motion) return;
     resize();
-    if (location.hash === "#picks") {
+    if (location.hash === "#picks" || location.hash === "#cutouts") {
+      const cutouts = location.hash === "#cutouts";
       history.replaceState(null, "", "#all");
-      window.gallery.openPicker();
+      if (cutouts) window.gallery.openCutouts();
+      else window.gallery.openPicker();
     }
   }
 
@@ -266,7 +305,7 @@
     ratio = board.clientWidth / board.clientHeight;
     portrait = ratio < .94;
     if (!desks.has(portrait)) {
-      desks.set(portrait, { strokes: [], undo: [], edition: 0, printIndex: 0, modified: false });
+      desks.set(portrait, { strokes: [], undo: [], edition: 0, subject: desk?.subject || favorites[0], printIndex: 0, modified: false });
     }
     desk = desks.get(portrait);
     const first = !desk.items;
@@ -306,7 +345,7 @@
   }
 
   function remember() {
-    desk.undo.push({ edition: desk.edition, printIndex: desk.printIndex, perch:desk.perch, modified: desk.modified, items: desk.items.map(p => ({ ...p })), strokes: desk.strokes.slice() });
+    desk.undo.push({ edition: desk.edition, subject: desk.subject, printIndex: desk.printIndex, perch:desk.perch, modified: desk.modified, items: desk.items.map(p => ({ ...p })), strokes: desk.strokes.slice() });
     if (desk.undo.length > 50) desk.undo.shift();
     $("#undo").hidden = false;
   }
@@ -321,6 +360,7 @@
   function shuffle() {
     remember();
     desk.edition = (desk.edition + 1) % 3;
+    desk.subject = randomSubject(desk.subject);
     desk.printIndex = (desk.printIndex + 1) % leftPrints.length;
     desk.perch = null;
     desk.modified = false;
@@ -603,6 +643,7 @@
     remember();
     drawMode(false);
     desk.edition = 0;
+    desk.subject = favorites[0];
     desk.perch = null;
     desk.modified = false;
     desk.printIndex = 0;
@@ -640,7 +681,7 @@
       const label = {
         moon:"Sky", ridge:"Mountain silhouettes", city:"Skyline", statue:"Hilltop silhouette",
         crow:"Send the bird to another perch", strip:"Film Printing filmstrip", tabby:"Tabby cat",
-        cliff:"Pacific coast cliff", walkers:"People walking with an umbrella", truck:"Friends on a pickup truck"
+        cliff:"Pacific coast cliff", walkers:"People walking with an umbrella"
       }[layer];
       cutout.setAttribute("aria-label", label || element.dataset.caption);
       mount(cutout, layer === "walkers" ? window.motion.procession(canvas) : canvas);
@@ -678,6 +719,15 @@
     if (location.hash === "#film") showPage();
     await window.prints.ready;
     await Promise.all(Array.from(pieces, ([id, el]) => prepare(id, el)));
+    const holder = document.createElement("button");
+    holder.className = "piece cut";
+    holder.dataset.id = "subject";
+    const first = subjects.get(favorites[0]);
+    holder.setAttribute("aria-label", first.caption);
+    mount(holder, first.canvas);
+    board.insertBefore(holder, ink);
+    pieces.set("subject",holder);
+
     const strip = pieces.get("strip");
     reel = window.reel.create(strip.firstChild, exposures);
     strip.addEventListener("pointermove",event=>{
@@ -718,7 +768,10 @@
     document.body.classList.add("studio");
     document.documentElement.classList.remove("preparing", "loading-film");
     for (const el of pieces.values()) el.hidden = true;
-    window.studio = { placeOnTop, getLeftPrints: () => [...leftPrints], setLeftPrints };
+    window.studio = {
+      placeOnTop, getLeftPrints: () => [...leftPrints], setLeftPrints,
+      getCutouts: () => window.subjects, getFavorites: () => [...favorites], setFavorites
+    };
     if (!viewingFilm) showPage();
     window.addEventListener("resize", resize);
   }

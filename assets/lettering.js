@@ -1,4 +1,4 @@
-// Fixed cut lines keep the cat, bird and rear wheel on their perches as the type changes.
+// Fixed cut lines keep the cat, bird and cutouts on their perches as the type changes.
 (() => {
   const { surface, paper, tear } = window.prints;
   const width = 1532, height = 796;
