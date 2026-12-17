@@ -1,57 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sam Jonker</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sam Jonker — Film &amp; Mixed Media</title>
+  <meta name="description" content="An interactive scrapbook of film photography, prints and mixed media by Sam Jonker.">
+  <meta name="theme-color" content="#efefea">
+  <link rel="icon" href="assets/art/mark.svg">
+  <link rel="preload" href="assets/art/paper.webp" as="image">
+  <link rel="stylesheet" href="assets/studio.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+  <link rel="stylesheet" href="assets/film.css">
+  <script>
+    document.documentElement.classList.add("preparing");
+    if (location.hash === "#film") document.documentElement.classList.add("loading-film");
+  </script>
+  <script src="assets/gallery.js" defer></script>
+  <script src="assets/film.js" defer></script>
+  <script src="assets/cutout.js" defer></script>
+  <script src="assets/prints.js" defer></script>
+  <script src="assets/truck.js" defer></script>
+  <script src="assets/cliff.js" defer></script>
+  <script src="assets/hand.js" defer></script>
+  <script src="assets/cat.js" defer></script>
+  <script src="assets/pylon.js" defer></script>
+  <script src="assets/wings.js" defer></script>
+  <script src="assets/reel.js" defer></script>
+  <script src="assets/flight.js" defer></script>
+  <script src="assets/motion.js" defer></script>
+  <script src="assets/lettering.js" defer></script>
+  <script src="assets/scene.js" defer></script>
+  <script src="assets/studio.js" defer></script>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <a href="index.html">Sam Jonker</a>
-            </div>
-            <div class="nav-menu">
-                <a href="index.html" class="nav-link">About</a>
-                <a href="projects.html" class="nav-link">Projects</a>
-                <a href="experience.html" class="nav-link">Experience</a>
-            </div>
-        </div>
+  <header class="topbar">
+    <nav aria-label="Collections">
+      <a class="label" href="#all" aria-current="page">home</a>
+      <a class="label" href="#film">film</a>
     </nav>
+    <span class="film-byline">Sam Jonker</span>
+    <div class="links">
+      <button class="label" id="index" aria-label="Index" aria-haspopup="dialog">
+        <svg viewBox="0 0 22 22" aria-hidden="true" class="solid"><path d="M1 1h8v8H1zm12 0h8v8h-8zM1 13h8v8H1zm12 0h8v8h-8z"/></svg>
+        <span>index</span>
+      </button>
+      <a href="mailto:sjonker@stanford.edu" id="contact" class="label black" aria-label="Contact" aria-haspopup="dialog">
+        <span>contact</span>
+        <svg viewBox="0 0 24 24" class="desktop-icon" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg>
+        <svg class="mobile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM2 5l10 8L22 5"/></svg>
+      </a>
+    </div>
+  </header>
 
-    <main class="main-content">
-        <div class="hero-section">
-            <div class="hero-content">
-                <h1 class="hero-title">Hello, I'm Sam</h1>
-                
-                <div class="intro-text">
-                    <p>I'm a sophomore at Stanford University studying Economics with a minor in Energy Science & Engineering. My work focuses on the intersection of energy systems, climate technology, and economic policy.</p>
-                    
-                    <p>I'm passionate about using data-driven approaches to solve complex problems in sustainable energy and have experience in grid modeling, renewable energy development, and climate tech venture capital.</p>
-                    
-                    <p>When I'm not diving into research or coursework, I enjoy hiking in the Bay Area, playing tennis, and exploring new coffee shops around Stanford. I'm also an avid reader of science fiction and enjoy discussing energy policy with anyone willing to listen.</p>
-                </div>
+  <main id="film-view" aria-label="Film photography" hidden></main>
+  <main id="board" aria-label="Sam Jonker’s scrapbook" aria-describedby="instructions">
+    <canvas id="stock" aria-hidden="true"></canvas>
+    <h1 class="sr-only">Sam Jonker</h1>
+    <p id="instructions" class="sr-only">Drag any piece to move it, or select it and drag the corner to resize and rotate. Moving a support carries the cutouts resting on it. Use the arrow keys to move a focused piece, plus and minus to resize, and the bracket keys to rotate. Hover over the bird or tap it to send it to another perch. The transmission tower links to my work on the electric grid. Use the Index to add prints to the collage.</p>
+    <button id="signature" data-id="signature" class="signature" aria-label="Sam Jonker, contact" aria-haspopup="dialog">
+      <img src="assets/art/sam-jonker.webp" alt="Sam Jonker" fetchpriority="high" draggable="false">
+    </button>
 
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <strong>Email:</strong> sjonker@stanford.edu
-                    </div>
-                    <div class="contact-item">
-                        <strong>Location:</strong> San Mateo, CA
-                    </div>
-                    <div class="contact-item">
-                        <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/sam-jonker" target="_blank">sam-jonker</a>
-                    </div>
-                </div>
+    <button class="piece" data-id="living-room" data-kind="film" data-print data-caption="Living room session">
+      <img src="assets/photos/living-room.webp" alt="A band playing among records and plants in a living room" fetchpriority="high">
+    </button>
+    <button class="piece" data-id="point-reyes" data-kind="film" data-print data-caption="Point Reyes Station">
+      <img src="assets/photos/point-reyes.webp" alt="Painted Toby’s sign under the rafters at Point Reyes Station">
+    </button>
+    <button class="piece" data-id="ski-trail" data-kind="film" data-print data-caption="Downhill">
+      <img src="assets/photos/ski-trail.webp" alt="A skier following trail signs between tall pines">
+    </button>
+    <button class="piece" data-id="overlook" data-kind="film" data-print data-caption="Pacific Northwest I">
+      <img src="assets/photos/overlook.webp" alt="A figure above a rocky cove on the Pacific coast">
+    </button>
+    <button class="piece" data-id="overlook-ii" data-kind="film" data-print="alternate" data-caption="Pacific Northwest II">
+      <img src="assets/photos/overlook-ii.webp" alt="A wider view of the lookout above the cove, with a tree at the edge of the frame">
+    </button>
+    <button class="piece" data-id="crossing" data-kind="film" data-caption="Costa Rica">
+      <img src="assets/photos/crossing.webp" alt="Two hikers crossing a river in the rainforest">
+    </button>
+    <button class="piece" data-id="parasol" data-kind="film" data-caption="In the dust">
+      <img src="assets/photos/parasol.webp" alt="A line of walkers and a parasol in desert dust">
+    </button>
+    <button class="piece" data-id="tent" data-kind="film" data-caption="Under the flags">
+      <img src="assets/photos/tent.webp" alt="Bicycles and a striped canvas tent under strings of flags">
+    </button>
+    <button class="piece" data-id="dust" data-kind="film" data-caption="Into the haze">
+      <img src="assets/photos/dust.webp" alt="A lone cyclist riding into a cloud of dust">
+    </button>
+    <button class="piece" data-id="pickup" data-kind="film" data-caption="Front row">
+      <img src="assets/photos/pickup.webp" alt="A group sitting on the roof of a pickup truck in the desert">
+    </button>
+    <button class="piece" data-id="heart" data-kind="film" data-caption="Heart in the haze">
+      <img src="assets/photos/heart.webp" alt="A giant heart sculpture appearing through the dust">
+    </button>
+    <button class="piece" data-id="sunset" data-kind="film" data-caption="Last light">
+      <img src="assets/photos/sunset.webp" alt="Silhouettes watching a mountain sunset">
+    </button>
 
-                <div class="cta-section">
-                    <a href="experience.html" class="btn-primary">View Experience</a>
-                    <a href="downloads/Sam_Jonker_Resume.pdf" download class="btn-secondary">Download Resume</a>
-                </div>
-            </div>
-        </div>
-    </main>
+    <button class="piece" data-id="new-york" data-kind="mixed-media" data-caption="New York, in pieces">
+      <img src="assets/scrapbook/new-york.webp" alt="A MetroCard, film prints, a pink ticket and a block-printed tree">
+    </button>
+    <button class="piece" data-id="chart" data-kind="mixed-media" data-caption="Temperature charts">
+      <img src="assets/scrapbook/chart.webp" alt="Black line graphs over a blue landscape on a book page">
+    </button>
+    <button class="piece" data-id="roots" data-kind="mixed-media" data-caption="Roots">
+      <img src="assets/scrapbook/roots.webp" alt="A black-and-white print of a giant tree with red paint around its roots">
+    </button>
+    <button class="piece" data-id="negatives" data-kind="mixed-media" data-caption="On the light table">
+      <img src="assets/scrapbook/negatives.webp" alt="Rows of photographic negatives laid out on a light table">
+    </button>
+    <button class="piece" data-id="hands" data-kind="mixed-media" data-caption="Show of hands">
+      <img src="assets/scrapbook/hands.webp" alt="Anatomical illustrations of hands and arms on a blue print">
+    </button>
+    <button class="piece" data-id="freedom" data-kind="mixed-media" data-caption="I think freedom is that way? Maybe.">
+      <img src="assets/scrapbook/freedom.webp" alt="A red sun over a snowy forest, framed by handwritten words">
+    </button>
+    <button class="piece" data-id="bird" data-kind="mixed-media" data-caption="Through the bars">
+      <img src="assets/scrapbook/bird.webp" alt="A bandaged bird over black and white stripes with red drops and blue paint">
+    </button>
+    <button class="piece" data-id="name-tag" data-kind="mixed-media" data-caption="Do not pass go">
+      <img src="assets/scrapbook/name-tag.webp" alt="A red name tag stuck on a black-and-white mountain print">
+    </button>
+    <button class="piece" data-id="fragment" data-kind="mixed-media" data-caption="Fragment">
+      <img src="assets/scrapbook/fragment.webp" alt="A scorched page with a red drawing and a blue landscape">
+    </button>
+    <a class="piece" data-id="tower" data-kind="scans" data-caption="54 · Transmission" href="experience.html#grid-work">
+      <img src="assets/receipts/tower.webp" alt="A steel transmission tower silhouetted above the hills">
+    </a>
+    <button class="piece" data-id="cat" data-kind="scans" data-caption="27 · On the ledge">
+      <img src="assets/receipts/cat.webp" alt="A tabby cat looking out from a stone ledge">
+    </button>
+    <button class="piece" data-id="hill" data-kind="scans" data-caption="33 · Hilltop">
+      <img src="assets/receipts/hill.webp" alt="A church and equestrian statue above a hill">
+    </button>
+    <button class="piece" data-id="rooftops" data-kind="scans" data-caption="49 · Rooftops">
+      <img src="assets/receipts/rooftops.webp" alt="A city spreading across the valley below">
+    </button>
+    <button class="piece" data-id="promenade" data-kind="scans" data-caption="77 · Promenade">
+      <img src="assets/receipts/promenade.webp" alt="A figure in white facing a crowd on the promenade">
+    </button>
+    <button class="piece" data-id="tilt" data-kind="scans" data-caption="76 · Off axis">
+      <img src="assets/receipts/tilt.webp" alt="A palace courtyard photographed at an angle">
+    </button>
+    <button class="piece" data-id="bust" data-kind="scans" data-caption="42 · In profile">
+      <img src="assets/receipts/bust.webp" alt="A sculpted face before a circular window">
+    </button>
+    <button class="piece" data-id="courtyard" data-kind="scans" data-caption="74 · Courtyard">
+      <img src="assets/receipts/courtyard.webp" alt="Silhouettes crossing the courtyard under a cloudy sky">
+    </button>
+    <button class="piece" data-id="column" data-kind="scans" data-caption="62 · Above the square">
+      <img src="assets/receipts/column.webp" alt="A horse and rider high on a column">
+    </button>
+    <canvas id="ink" aria-hidden="true"></canvas>
+  </main>
+
+  <footer class="bottom-bar">
+    <p class="hint">drag to rearrange</p>
+    <div class="actions" role="group" aria-label="Collage tools">
+      <button class="label" id="motion" aria-label="Pause motion" title="Pause motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="pause"><path d="M7 4v16M17 4v16" stroke-width="5"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="play solid" hidden><path d="M4 2 22 12 4 22Z"/></svg>
+      </button>
+      <button class="label" id="draw" aria-label="Draw" aria-pressed="false" title="Draw on the collage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 1-5L17 3q2-2 4 0t0 4L8 20zM15 5l4 4M5 16l3 3"/></svg><span>Draw</span>
+      </button>
+      <button class="label" id="shuffle" title="Change the arrangement">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h2c6 0 8 12 14 12h4m-4-4 4 4-4 4M2 18h2c2 0 3-1 5-4m5-6q2-2 4-2h4m-4-4 4 4-4 4"/></svg>Shuffle
+      </button>
+      <button class="label" id="undo" title="Undo last action" aria-label="Undo" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3 3 9l6 6M4 9h10a6 6 0 1 1 0 12h-2"/></svg>
+      </button>
+      <button class="label" id="reset" title="Reset layout" aria-label="Reset layout">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>
+      </button>
+      <button class="label black" id="save" title="Save collage as a JPEG" aria-label="Save collage">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></svg><span>Save</span>
+      </button>
+    </div>
+  </footer>
+  <div class="inks" role="group" aria-label="Marker color" hidden>
+    <button style="--color:#005bdd" aria-label="Blue" aria-pressed="true"></button>
+    <button style="--color:#d02b1a" aria-label="Red" aria-pressed="false"></button>
+    <button style="--color:#141311" aria-label="Black" aria-pressed="false"></button>
+    <button style="--color:#fff9eb" aria-label="Ivory" aria-pressed="false"></button>
+    <button id="done">Done</button>
+  </div>
+  <div id="status" role="status"></div>
+  <dialog id="postcard" aria-labelledby="hello">
+    <form method="dialog"><button aria-label="Close" class="label black">×</button></form>
+    <h2 id="hello">Sam Jonker</h2>
+    <p>Film photography and mixed media. Bay Area, California.</p>
+    <div class="email">
+      <a href="mailto:sjonker@stanford.edu">sjonker@stanford.edu</a>
+      <button class="label" id="copy">Copy</button>
+    </div>
+  </dialog>
 </body>
 </html>

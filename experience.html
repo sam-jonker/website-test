@@ -1,74 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Experience - Sam Jonker</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experience — Sam Jonker</title>
+  <meta name="description" content="Sam Jonker’s work in energy research, solar development, climate technology and data analysis.">
+  <meta name="theme-color" content="#efefea">
+  <link rel="icon" href="assets/art/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-<body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <a href="index.html">Sam Jonker</a>
-            </div>
-            <div class="nav-menu">
-                <a href="index.html" class="nav-link">About</a>
-                <a href="projects.html" class="nav-link">Projects</a>
-                <a href="experience.html" class="nav-link">Experience</a>
-            </div>
-        </div>
+<body class="experience">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <a class="monogram" href="index.html" aria-label="Sam Jonker home"><img src="assets/art/mark.svg" alt=""></a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#film">Film</a>
     </nav>
+    <a class="contact-link" href="mailto:sjonker@stanford.edu">Contact <span aria-hidden="true">↗</span></a>
+  </header>
 
-    <main class="main-content">
-        <div class="page-header">
-            <h1>Experience</h1>
-            <p>My journey through energy research, climate tech, and economics</p>
-            <a href="downloads/Sam_Jonker_Resume.pdf" download class="btn-secondary">Download Full Resume</a>
+  <main class="chapter" id="content">
+    <header class="chapter-heading">
+      <h1>Experience<span>.</span></h1>
+    </header>
+    <div class="print-heading">
+      <h2>Sam Jonker</h2>
+      <p>sjonker@stanford.edu · San Mateo, CA · samjonker.com</p>
+      <p>Stanford University · Economics, minor in Energy Science &amp; Engineering</p>
+    </div>
+    <div class="jobs">
+      <article class="job" id="grid-work">
+        <div class="stamp"><img src="assets/receipts/tower.webp" alt=""></div>
+        <div class="job-heading">
+          <p class="dateline">Apr 2024 – Jun 2024</p>
+          <h2>SLAC National Laboratory</h2>
+          <h3>Project Researcher</h3>
         </div>
-
-        <div class="experience-timeline">
-            <div class="experience-item">
-                <div class="experience-date">Oct 2023 - Dec 2024</div>
-                <div class="experience-content">
-                    <h3>Project Manager</h3>
-                    <h4>Fundusol</h4>
-                    <p>Leading a team of six researchers, I managed consulting projects for utility-scale photovoltaic installations across seven states. This role taught me the complexity of renewable energy development—from navigating state permitting processes to developing sophisticated financial models that account for everything from agricultural land use to power purchase agreements.</p>
-                    <p>What I found most rewarding was building computational models that could predict project viability with confidence intervals, helping developers make informed decisions about multi-hundred-million-dollar investments. I also learned the importance of clear communication when coordinating between government officials, developers, and our research team.</p>
-                </div>
-            </div>
-
-            <div class="experience-item">
-                <div class="experience-date">April 2024 - June 2024</div>
-                <div class="experience-content">
-                    <h3>Project Researcher</h3>
-                    <h4>SLAC National Laboratory</h4>
-                    <p>Working on cybersecurity research for energy systems opened my eyes to how vulnerable our electrical grid can be. I focused on the intersection of generative AI and smart home devices, exploring how these technologies could either strengthen or compromise grid security.</p>
-                    <p>Presenting my findings to the SLAC team was both nerve-wracking and exhilarating—there's something special about contributing to research at a world-class national laboratory while still being an undergraduate.</p>
-                </div>
-            </div>
-
-            <div class="experience-item">
-                <div class="experience-date">July 2023 - Sept 2023</div>
-                <div class="experience-content">
-                    <h3>Summer Intern</h3>
-                    <h4>Schneider Electric Ventures</h4>
-                    <p>My first real exposure to the venture capital world came through analyzing climate tech markets, particularly how the Inflation Reduction Act was reshaping entire industries. I dove deep into battery storage, direct air capture, and solar recycling—technologies that felt like science fiction just a few years ago.</p>
-                    <p>Presenting investment recommendations to general partners taught me how to distill complex technical and market analysis into clear, actionable insights. It was intimidating at first, but I learned that thorough research gives you the confidence to stand behind your recommendations.</p>
-                </div>
-            </div>
-
-            <div class="experience-item">
-                <div class="experience-date">June 2021 - Aug 2022</div>
-                <div class="experience-content">
-                    <h3>Summer Intern</h3>
-                    <h4>Stanford Human Trafficking Data Lab</h4>
-                    <p>This experience shaped how I think about the power of data analysis for social impact. Analyzing satellite imagery to identify potential trafficking sites in the Amazon wasn't just an academic exercise—our work directly supported Federal Police operations.</p>
-                    <p>Learning to reverse-engineer government databases and optimize data matching algorithms taught me that sometimes the most important technical skills are the ones that help you work with messy, real-world data to create meaningful change.</p>
-                </div>
-            </div>
+        <div class="job-text">
+          <p>At SLAC, I studied how generative AI and smart home devices could put the electric grid at risk and how they might help protect it.</p>
+          <p>That research and my coursework at Stanford led me to build a Python model to test where the grid could take on more renewable power and stay reliable at peak demand.</p>
+          <div class="inline-links"><a href="projects.html#grid">Energy grid optimization model <span aria-hidden="true">↗</span></a></div>
         </div>
-    </main>
+      </article>
+      <article class="job">
+        <div class="stamp"><img src="assets/art/solar-stamp.webp" alt=""></div>
+        <div class="job-heading">
+          <p class="dateline">Oct 2023 – Dec 2024</p>
+          <h2>Fundusol</h2>
+          <h3>Project Manager</h3>
+        </div>
+        <div class="job-text">
+          <p>I led six researchers on consulting projects for utility-scale solar installations across seven states. Our financial models accounted for agricultural land use, permitting requirements and power purchase agreements.</p>
+          <p>My favorite part was building models that gave developers a range of possible outcomes for investments worth hundreds of millions of dollars. I worked with developers and government officials to understand what made a project viable in each state.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="stamp"><img src="assets/art/wind-stamp.webp" alt=""></div>
+        <div class="job-heading">
+          <p class="dateline">Jul 2023 – Sep 2023</p>
+          <h2>Schneider Electric Ventures</h2>
+          <h3>Summer Intern</h3>
+        </div>
+        <div class="job-text">
+          <p>My first exposure to venture capital came through studying how the Inflation Reduction Act was changing climate tech markets. I focused on battery storage, direct air capture and solar recycling.</p>
+          <p>I turned that research into investment recommendations for the general partners. The hard part was deciding which technical details mattered most to an investment decision.</p>
+        </div>
+      </article>
+      <article class="job">
+        <div class="stamp"><img src="assets/art/river-stamp.webp" alt=""></div>
+        <div class="job-heading">
+          <p class="dateline">Jun 2021 – Aug 2022</p>
+          <h2>Stanford Human Trafficking Data Lab</h2>
+          <h3>Summer Intern</h3>
+        </div>
+        <div class="job-text">
+          <p>I analyzed satellite imagery to help identify potential trafficking sites in the Amazon. The lab’s work directly supported Federal Police operations.</p>
+          <p>I also worked out how government databases were structured and improved the algorithms we used to match records across them.</p>
+        </div>
+      </article>
+    </div>
+    <div class="inline-links next-chapter">
+      <button class="text-link print-page" type="button" hidden>Print / Save PDF <span aria-hidden="true">↓</span></button>
+      <a href="projects.html">Projects <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+  <footer>
+    <a href="mailto:sjonker@stanford.edu">sjonker@stanford.edu</a>
+    <a href="https://linkedin.com/in/sam-jonker" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="back-top" href="#">Back to top ↑</a>
+  </footer>
 </body>
 </html>

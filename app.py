@@ -1,23 +1,44 @@
-from flask import Flask, render_template, send_from_directory
 import os
 
-app = Flask(__name__)
+from flask import Flask, send_from_directory
 
-@app.route('/')
+app = Flask(__name__, static_folder='assets')
+
+
+@app.get('/')
+@app.get('/index.html')
 def about():
-    return render_template('about.html')
+    return send_from_directory(app.root_path, 'index.html')
 
-@app.route('/projects')
+
+@app.get('/projects')
+@app.get('/projects.html')
 def projects():
-    return render_template('projects.html')
+    return send_from_directory(app.root_path, 'projects.html')
 
-@app.route('/experience')
+
+@app.get('/experience')
+@app.get('/experience.html')
 def experience():
-    return render_template('experience.html')
+    return send_from_directory(app.root_path, 'experience.html')
 
-@app.route('/download-resume')
-def download_resume():
-    return send_from_directory('static/downloads', 'Sam_Jonker_Resume.pdf', as_attachment=True)
+
+@app.get('/scrapbook')
+@app.get('/scrapbook.html')
+def scrapbook():
+    return send_from_directory(app.root_path, 'scrapbook.html')
+
+
+@app.get('/<any("style.css","script.js"):filename>')
+def site_file(filename):
+    return send_from_directory(app.root_path, filename)
+
+
+@app.get('/download-resume')
+@app.get('/downloads/<path:filename>')
+def download(filename='Sam_Jonker_Resume.pdf'):
+    return send_from_directory('downloads', filename, as_attachment=True)
+
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=int(os.environ.get('PORT', 5001)))
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5001)))
